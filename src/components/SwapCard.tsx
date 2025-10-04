@@ -2,6 +2,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ArrowDownUp, ChevronDown, Settings } from "lucide-react";
+import solLogo from "@/assets/sol-logo.png";
+import theLogo from "@/assets/the-logo.png";
 
 const SwapCard = () => {
   const percentages = ["10%", "25%", "50%", "Max"];
@@ -42,7 +44,7 @@ const SwapCard = () => {
                 variant="secondary"
                 className="bg-muted hover:bg-muted/80 rounded-full flex items-center gap-2"
               >
-                <div className="w-6 h-6 rounded-full bg-gradient-to-r from-purple-500 to-blue-500"></div>
+                <img src={solLogo} alt="SOL" className="w-6 h-6 rounded-full" />
                 <span>SOL</span>
                 <ChevronDown className="h-4 w-4" />
               </Button>
@@ -77,7 +79,7 @@ const SwapCard = () => {
               variant="secondary"
               className="bg-muted hover:bg-muted/80 rounded-full flex items-center gap-2"
             >
-              <div className="w-6 h-6 rounded-full bg-primary"></div>
+              <img src={theLogo} alt="THE" className="w-6 h-6 rounded-full" />
               <span>THE</span>
               <ChevronDown className="h-4 w-4" />
             </Button>

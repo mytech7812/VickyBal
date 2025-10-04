@@ -1,6 +1,8 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { RefreshCw } from "lucide-react";
+import solLogo from "@/assets/sol-logo.png";
+import theLogo from "@/assets/the-logo.png";
 
 const PriceChart = () => {
   const timeRanges = ["24H", "1W", "1M", "1Y"];
@@ -12,8 +14,8 @@ const PriceChart = () => {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="flex -space-x-2">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-r from-purple-500 to-blue-500 border-2 border-background"></div>
-              <div className="w-8 h-8 rounded-full bg-primary border-2 border-background"></div>
+              <img src={solLogo} alt="SOL" className="w-8 h-8 rounded-full border-2 border-background" />
+              <img src={theLogo} alt="THE" className="w-8 h-8 rounded-full border-2 border-background" />
             </div>
             <div>
               <h3 className="font-semibold">SOL/THE</h3>
@@ -82,12 +84,12 @@ const PriceChart = () => {
           </div>
           <div className="flex items-center justify-between p-3 bg-secondary rounded-lg">
             <div className="flex items-center gap-2">
-              <div className="w-5 h-5 rounded-full bg-gradient-to-r from-purple-500 to-blue-500"></div>
+              <img src={solLogo} alt="SOL" className="w-5 h-5 rounded-full" />
               <span className="text-sm">0 SOL</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-sm">0 THE</span>
-              <div className="w-5 h-5 rounded-full bg-primary"></div>
+              <img src={theLogo} alt="THE" className="w-5 h-5 rounded-full" />
             </div>
           </div>
         </div>
