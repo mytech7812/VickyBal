@@ -1,13 +1,21 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import StatsSection from "@/components/StatsSection";
+import SolutionsSection from "@/components/SolutionsSection";
+import WhyUsSection from "@/components/WhyUsSection";
+import HowWeHelpSection from "@/components/HowWeHelpSection";
+import SafetySection from "@/components/SafetySection";
+import UseCasesSection from "@/components/UseCasesSection";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background font-body">
       <Navbar />
       <Hero />
-      <StatsSection />
+      <SolutionsSection />
+      <WhyUsSection />
+      <HowWeHelpSection />
+      <SafetySection />
+      <UseCasesSection />
     </div>
   );
 };

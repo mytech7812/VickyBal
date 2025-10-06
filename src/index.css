@@ -8,41 +8,41 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 220 40% 8%;
-    --foreground: 0 0% 100%;
+    --background: 0 0% 96%;
+    --foreground: 0 0% 13%;
 
-    --card: 220 35% 12%;
-    --card-foreground: 0 0% 100%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 13%;
 
-    --popover: 220 35% 12%;
-    --popover-foreground: 0 0% 100%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 13%;
 
-    --primary: 187 100% 50%;
-    --primary-foreground: 220 40% 8%;
+    --primary: 172 66% 50%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 277 83% 53%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 13%;
 
-    --muted: 220 25% 18%;
-    --muted-foreground: 220 10% 63%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
 
-    --accent: 277 83% 53%;
+    --accent: 172 66% 50%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 30% 18%;
-    --input: 220 30% 18%;
-    --ring: 187 100% 50%;
+    --border: 0 0% 89%;
+    --input: 0 0% 89%;
+    --ring: 172 66% 50%;
 
-    --radius: 1rem;
+    --radius: 0.5rem;
 
-    --glow-primary: 187 100% 50%;
-    --glow-secondary: 277 83% 53%;
+    --glow-primary: 172 66% 50%;
+    --glow-secondary: 172 66% 60%;
     
-    --glass-bg: 220 35% 12%;
-    --glass-border: 220 30% 25%;
+    --glass-bg: 0 0% 100%;
+    --glass-border: 0 0% 89%;
   }
 }
 

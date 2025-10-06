@@ -53,8 +53,8 @@ export default {
         },
       },
       backgroundImage: {
-        'gradient-primary': 'linear-gradient(135deg, hsl(var(--glow-primary)) 0%, hsl(var(--glow-secondary)) 100%)',
-        'gradient-glow': 'radial-gradient(circle at center, hsl(var(--glow-primary) / 0.3) 0%, transparent 70%)',
+        'gradient-primary': 'linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%)',
+        'gradient-glow': 'radial-gradient(circle at center, hsl(var(--primary) / 0.1) 0%, transparent 70%)',
       },
       fontFamily: {
         'heading': ['Poppins', 'sans-serif'],
