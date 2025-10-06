@@ -8,41 +8,41 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 250 30% 8%;
-    --foreground: 0 0% 98%;
+    --background: 220 40% 8%;
+    --foreground: 0 0% 100%;
 
-    --card: 250 25% 12%;
-    --card-foreground: 0 0% 98%;
+    --card: 220 35% 12%;
+    --card-foreground: 0 0% 100%;
 
-    --popover: 250 25% 12%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 220 35% 12%;
+    --popover-foreground: 0 0% 100%;
 
-    --primary: 328 100% 54%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 187 100% 50%;
+    --primary-foreground: 220 40% 8%;
 
-    --secondary: 250 20% 18%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 277 83% 53%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 250 15% 20%;
-    --muted-foreground: 240 5% 65%;
+    --muted: 220 25% 18%;
+    --muted-foreground: 220 10% 63%;
 
-    --accent: 280 60% 60%;
+    --accent: 277 83% 53%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 250 20% 20%;
-    --input: 250 20% 18%;
-    --ring: 328 100% 54%;
+    --border: 220 30% 18%;
+    --input: 220 30% 18%;
+    --ring: 187 100% 50%;
 
     --radius: 1rem;
 
-    --chart-gradient-start: 280 80% 70%;
-    --chart-gradient-end: 328 100% 54%;
+    --glow-primary: 187 100% 50%;
+    --glow-secondary: 277 83% 53%;
     
-    --glass-bg: 250 25% 12%;
-    --glass-border: 250 20% 25%;
+    --glass-bg: 220 35% 12%;
+    --glass-border: 220 30% 25%;
   }
 }
 
@@ -52,6 +52,25 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-body;
   }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 1s ease-out;
 }

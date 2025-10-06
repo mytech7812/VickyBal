@@ -51,15 +51,14 @@ export default {
           DEFAULT: "hsl(var(--glass-bg))",
           border: "hsl(var(--glass-border))",
         },
-        chart: {
-          gradient: {
-            start: "hsl(var(--chart-gradient-start))",
-            end: "hsl(var(--chart-gradient-end))",
-          },
-        },
       },
       backgroundImage: {
-        'gradient-chart': 'linear-gradient(180deg, hsl(var(--chart-gradient-start)) 0%, hsl(var(--chart-gradient-end)) 100%)',
+        'gradient-primary': 'linear-gradient(135deg, hsl(var(--glow-primary)) 0%, hsl(var(--glow-secondary)) 100%)',
+        'gradient-glow': 'radial-gradient(circle at center, hsl(var(--glow-primary) / 0.3) 0%, transparent 70%)',
+      },
+      fontFamily: {
+        'heading': ['Poppins', 'sans-serif'],
+        'body': ['Inter', 'sans-serif'],
       },
       borderRadius: {
         lg: "var(--radius)",
