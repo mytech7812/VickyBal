@@ -1,7 +1,7 @@
-import GiftCardChecker from "@/components/GiftCardChecker";
+import GiftCardLanding from "@/components/GiftCardLanding";
 
 const Index = () => {
-  return <GiftCardChecker />;
+  return <GiftCardLanding />;
 };
 
 export default Index;
