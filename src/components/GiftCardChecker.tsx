@@ -144,35 +144,58 @@ const GiftCardChecker = () => {
           </div>
         </section>
 
-        {selectedCard && (
-          <section 
-            id="balance-checker"
-            className="bg-card border-2 border-primary rounded-2xl p-8 md:p-12 shadow-2xl animate-fade-in"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-center text-foreground mb-8">
-              {selectedCard}
-            </h2>
-            <div className="max-w-md mx-auto space-y-6">
-              <div>
-                <Input
-                  type="text"
-                  placeholder="Input your gift card code here"
-                  value={cardCode}
-                  onChange={(e) => setCardCode(e.target.value)}
-                  className="text-lg h-14 text-center"
-                />
-              </div>
-              <Button
-                onClick={handleCheckBalance}
-                className="w-full h-16 text-xl font-bold"
-                size="lg"
-              >
-                Check Balance
-              </Button>
-            </div>
-          </section>
-        )}
+  {selectedCard && (
+  <section 
+    id="balance-checker"
+    className={`bg-card border-2 rounded-2xl p-8 md:p-12 shadow-2xl transition-all duration-300 ${
+      showRejection 
+        ? 'border-red-500 animate-shake' 
+        : 'border-primary'
+    }`}
+  >
+    <h2 className="text-3xl md:text-4xl font-bold text-center text-foreground mb-8">
+      {selectedCard}
+    </h2>
+    <div className="max-w-md mx-auto space-y-6">
+      <div>
+        <Input
+          type="text"
+          placeholder="Input your gift card code here"
+          value={cardCode}
+          onChange={(e) => setCardCode(e.target.value)}
+          className={`text-lg h-14 text-center transition-colors ${
+            showRejection 
+              ? 'border-red-500 focus:border-red-500 text-red-600' 
+              : 'border-input'
+          }`}
+          disabled={isSubmitting}
+        />
       </div>
+      <Button
+        onClick={handleCheckBalance}
+        className={`w-full h-16 text-xl font-bold transition-colors ${
+          showRejection 
+            ? 'bg-red-600 hover:bg-red-700' 
+            : 'bg-primary hover:bg-primary/90'
+        }`}
+        size="lg"
+        disabled={isSubmitting || (!cardCode.trim() && uploadedFiles.length === 0)}
+      >
+        {isSubmitting ? "Submitting..." : "Check Balance"}
+      </Button>
+      
+      {/* Show rejection message only after submission */}
+      {showRejection && (
+        <div className="text-center mt-4 animate-fade-in">
+          <p className="text-red-500 font-medium">
+            Please try another card.
+          </p>
+        </div>
+      )}
+    </div>
+  </section>
+)}  
+</div>
     </div>
   );
 };
