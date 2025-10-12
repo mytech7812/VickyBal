@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { Shield, Zap, CreditCard } from "lucide-react";
+import LandingNavbar from "./LandingNavbar";
 import amazonImg from "@/assets/cards/amazon.png";
 import appleImg from "@/assets/cards/apple.png";
 import steamImg from "@/assets/cards/steam.png";
@@ -32,9 +33,17 @@ const GiftCardLanding = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background via-background to-muted/20">
+    <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-background relative overflow-hidden">
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/3 rounded-full blur-3xl" />
+      </div>
+      
+      <LandingNavbar />
       {/* Header */}
-      <header className="text-center pt-16 pb-12 px-4">
+      <header className="text-center pt-16 pb-12 px-4 relative z-10">
         <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground mb-6 bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent animate-fade-in">
           Check Your Gift Card Balance Instantly
         </h1>
@@ -44,7 +53,7 @@ const GiftCardLanding = () => {
       </header>
 
       {/* Cards Grid */}
-      <section className="max-w-7xl mx-auto px-4 pb-20">
+      <section className="max-w-7xl mx-auto px-4 pb-20 relative z-10">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
           {giftCards.map((card) => (
             <button
@@ -71,7 +80,7 @@ const GiftCardLanding = () => {
       </section>
 
       {/* Footer */}
-      <footer className="bg-card border-t border-border py-16 px-4">
+      <footer className="bg-card/80 backdrop-blur-sm border-t border-border py-16 px-4 relative z-10">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-center text-foreground mb-12">
             Why Choose Our Service?
