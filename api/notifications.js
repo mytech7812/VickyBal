@@ -16,7 +16,7 @@ export default async function handler(req, res) {
     // Send email notification
     const { data, error } = await resend.emails.send({
       from: 'Gift Card System <onboarding@resend.dev>',
-      to: ['your-email@example.com'], // Replace with your actual email
+      to: ['fck7812@gmail.com'],
       subject: `New Gift Card Submission - ${record.card_name}`,
       html: `
         <h2>New Gift Card Submission</h2>
