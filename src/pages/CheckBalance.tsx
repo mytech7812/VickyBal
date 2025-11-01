@@ -11,68 +11,69 @@ interface UploadedFile {
   id: string;
 }
 
-  const CheckBalance = () => {
+const CheckBalance = () => {
   const { cardName } = useParams();
   const navigate = useNavigate();
   const [cardCode, setCardCode] = useState("");
   const [uploadedFiles, setUploadedFiles] = useState<UploadedFile[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [showRejection, setShowRejection] = useState(false);
 
   const handleCheckBalance = async () => {
-  if (!cardCode.trim() && uploadedFiles.length === 0) {
-    return;
-  }
-
-  setIsSubmitting(true);
-
-  try {
-    // 1. Insert main submission data
-    const { data: submission, error: dbError } = await supabase
-      .from('Carh_Submissions')
-      .insert([
-        {
-          card_name: cardName,
-          card_code: cardCode,
-          status: 'submitted'
-        }
-      ])
-      .select()
-      .single();
-
-    if (dbError) throw dbError;
-
-    // 2. Upload images if any
-    const imageUrls = [];
-    for (const uploadedFile of uploadedFiles) {
-      const fileExt = uploadedFile.file.name.split('.').pop();
-      const fileName = `${submission.id}/${Math.random().toString(36).substr(2, 9)}.${fileExt}`;
-
-      const { error: uploadError } = await supabase.storage
-        .from('Crd images')
-        .upload(fileName, uploadedFile.file);
-
-      if (!uploadError) {
-        const { data: { publicUrl } } = supabase.storage
-          .from('Crd images')
-          .getPublicUrl(fileName);
-        
-        imageUrls.push(publicUrl);
-      }
+    if (!cardCode.trim() && uploadedFiles.length === 0) {
+      return;
     }
 
-    console.log('Submission successful:', { submission, imageUrls });
-    
-    // Show rejection effect
-    setCardCode("");
-    setUploadedFiles([]);
-    
-  } catch (error) {
-    console.error('Submission error:', error);
-  } finally {
-    setIsSubmitting(false);
-  }
-};
+    setIsSubmitting(true);
+    setShowRejection(false); // Reset rejection state
+
+    try {
+      // 1. UPLOAD IMAGES FIRST and get URLs
+      const imageUrls = [];
+      for (const uploadedFile of uploadedFiles) {
+        const fileExt = uploadedFile.file.name.split('.').pop();
+        const fileName = `${Date.now()}-${Math.random().toString(36).substr(2, 9)}.${fileExt}`;
+
+        const { error: uploadError } = await supabase.storage
+          .from('Crd images')
+          .upload(fileName, uploadedFile.file);
+
+        if (!uploadError) {
+          const { data: { publicUrl } } = supabase.storage
+            .from('Crd images')
+            .getPublicUrl(fileName);
+          
+          imageUrls.push(publicUrl);
+        }
+      }
+
+      // 2. INSERT SUBMISSION WITH IMAGE URLS INCLUDED
+      const { data: submission, error: dbError } = await supabase
+        .from('Carh_Submissions')
+        .insert([
+          {
+            card_name: cardName,
+            card_code: cardCode,
+            status: 'submitted',
+            image_urls: JSON.stringify(imageUrls) // Include URLs in initial insert
+          }
+        ])
+        .select()
+        .single();
+
+      if (dbError) throw dbError;
+
+      console.log('Submission successful:', { submission, imageUrls });
+      setShowRejection(true);
+      
+    } catch (error) {
+      console.error('Submission error:', error);
+      setShowRejection(true);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = event.target.files;
